@@ -59,7 +59,7 @@ group :development, :test do
   gem "factory_bot_rails"
   gem "faker"
   gem "foreman"
-  gem "i18n-tasks", "~> 1.0.14"
+  gem "i18n-tasks", "~> 1.2.1"
   gem "rspec-rails"
   gem "standard"
 end
