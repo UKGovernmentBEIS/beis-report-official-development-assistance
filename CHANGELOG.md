@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Upgrade GOV.UK Frontend to 6, adopting the refreshed GOV.UK brand, the Service navigation component and Sass modules (`@use`)
+- Upgrade the GOV.UK form builder to 6, which supports GOV.UK Frontend 6
 
 ## Release 190 - 2026-12-16
 
