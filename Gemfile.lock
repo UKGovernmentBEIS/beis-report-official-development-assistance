@@ -519,12 +519,12 @@ GEM
     sexp_processor (4.17.6)
     shoulda-matchers (8.0.1)
       activesupport (>= 7.2)
-    sidekiq (7.3.9)
-      base64
-      connection_pool (>= 2.3.0)
-      logger
-      rack (>= 2.2.4)
-      redis-client (>= 0.22.2)
+    sidekiq (8.1.7)
+      connection_pool (>= 3.0.0)
+      json (>= 2.16.0)
+      logger (>= 1.7.0)
+      rack (>= 3.2.0)
+      redis-client (>= 0.29.0)
     sidekiq-scheduler (6.0.2)
       rufus-scheduler (~> 3.2)
       sidekiq (>= 7.3, < 9)
@@ -667,7 +667,7 @@ DEPENDENCIES
   rspec-rails
   selenium-webdriver
   shoulda-matchers
-  sidekiq (~> 7)
+  sidekiq (~> 8)
   sidekiq-scheduler
   simplecov (~> 0.22.0)
   simplecov-lcov (~> 0.8.0)
