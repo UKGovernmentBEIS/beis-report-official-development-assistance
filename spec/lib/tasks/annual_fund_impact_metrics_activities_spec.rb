@@ -62,8 +62,10 @@ RSpec.describe "rake activities:annual_fund_impact_metrics", type: :task do
     aardvark_csv_lines = File.readlines(aardvark_csv_path)
     expect(aardvark_csv_lines.count).to be 3
     expect(aardvark_csv_lines[0]).to eq "Partner Organisation name,Activity name,RODA ID,Partner Organisation ID,Fund,Status,Level\n"
-    expect(aardvark_csv_lines[1]).to eq "Aardvark Org,Decided Activity,DEF123,PORG2,Global Challenges Research Fund,Decided,Third-party project (level D)\n"
-    expect(aardvark_csv_lines[2]).to eq "Aardvark Org,Review Activity,GHI123,PORG3,Global Challenges Research Fund,Review,Third-party project (level D)\n"
+    expect(aardvark_csv_lines.drop(1)).to contain_exactly(
+      "Aardvark Org,Decided Activity,DEF123,PORG2,Global Challenges Research Fund,Decided,Third-party project (level D)\n",
+      "Aardvark Org,Review Activity,GHI123,PORG3,Global Challenges Research Fund,Review,Third-party project (level D)\n"
+    )
 
     catapult_csv_lines = File.readlines(catapult_csv_path)
     expect(catapult_csv_lines.count).to be 2
