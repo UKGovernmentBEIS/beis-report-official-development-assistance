@@ -533,7 +533,7 @@ GEM
       simplecov-html (~> 0.11)
       simplecov_json_formatter (~> 0.1)
     simplecov-html (0.13.2)
-    simplecov-lcov (0.8.0)
+    simplecov-lcov (0.9.0)
     simplecov_json_formatter (0.1.4)
     sprockets (4.4.1)
       concurrent-ruby (~> 1.1)
@@ -670,7 +670,7 @@ DEPENDENCIES
   sidekiq (~> 7)
   sidekiq-scheduler
   simplecov (~> 0.22.0)
-  simplecov-lcov (~> 0.8.0)
+  simplecov-lcov (~> 0.9.0)
   sprockets-rails
   standard
   strip_attributes
