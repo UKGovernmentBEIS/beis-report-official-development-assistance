@@ -6,6 +6,7 @@
 - Allow the `activities:delete` task to find an activity by RODA ID (`RODA_ID=...`) as well as by database ID
 - Update Ruby gem dependencies within their existing version constraints
 - Update JavaScript dependencies within their existing version ranges, and Node.js to 22.23.5 for the latest Sass
+- Upgrade @rollup/plugin-terser to 1.x, removing the vulnerable serialize-javascript 6
 
 ## Release 189 - 2026-11-19
 
