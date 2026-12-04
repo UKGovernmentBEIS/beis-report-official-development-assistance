@@ -7,6 +7,7 @@
 - Update Ruby gem dependencies within their existing version constraints
 - Update JavaScript dependencies within their existing version ranges, and Node.js to 22.23.5 for the latest Sass
 - Upgrade GOV.UK Frontend to 6, adopting the refreshed GOV.UK brand, the Service navigation component and Sass modules (`@use`)
+- Upgrade the GOV.UK form builder to 6, which supports GOV.UK Frontend 6
 
 ## Release 189 - 2026-11-19
 
