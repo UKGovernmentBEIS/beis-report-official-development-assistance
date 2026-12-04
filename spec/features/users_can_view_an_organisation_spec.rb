@@ -26,7 +26,7 @@ RSpec.feature "Users can view an organisation" do
       scenario "can see the other organisation's page" do
         visit organisation_path(user.organisation)
 
-        within ".govuk-header__navigation" do
+        within ".govuk-service-navigation__list" do
           click_link t("page_title.organisation.index")
         end
 

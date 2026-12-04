@@ -16,7 +16,7 @@ RSpec.feature "BEIS users can create organisations" do
       authenticate!(user: user)
       visit organisation_path(user.organisation)
 
-      within ".govuk-header__navigation" do
+      within ".govuk-service-navigation__list" do
         click_link t("page_title.organisation.index")
       end
     end
