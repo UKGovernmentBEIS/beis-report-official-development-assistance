@@ -1,3 +1,5 @@
+@use "govuk-frontend/dist/govuk" as *;
+
 .govuk-error-summary.govuk-error-summary--notice,
 .govuk-error-summary.govuk-error-summary--success {
   color: govuk-colour("green");
@@ -20,7 +22,7 @@
 
 ul.govuk-list.govuk-error-summary__list li {
   @include govuk-font($size: 19, $weight: bold);
-  color:  $govuk-error-colour;
+  color:  govuk-functional-colour(error);
 }
 
 .environment-info-wrapper {

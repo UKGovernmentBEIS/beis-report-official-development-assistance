@@ -1,3 +1,5 @@
+@use "govuk-frontend/dist/govuk" as *;
+
 $table-tree-view-gutter: 1.5em;
 
 .table-tree-view__programme .table-tree-view__parent-title {
@@ -53,7 +55,7 @@ $table-tree-view-gutter: 1.5em;
         left: -25px;
         margin: auto;
         margin-top: -8px;
-        color: $govuk-link-colour;
+        color: govuk-functional-colour(link);
         @include govuk-shape-arrow($direction: right, $base: 14px);
       }
     }
