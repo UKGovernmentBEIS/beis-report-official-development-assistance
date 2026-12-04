@@ -1,3 +1,5 @@
+@use "govuk-frontend/dist/govuk" as *;
+
 table.govuk-table {
   @include govuk-media-query($until: tablet) {
     display: block;

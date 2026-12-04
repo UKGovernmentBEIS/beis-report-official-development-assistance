@@ -1,3 +1,5 @@
+@use "govuk-frontend/dist/govuk" as *;
+
 address.govuk-body {
   @include govuk-font($size: 19, $weight: normal);
   margin-bottom: govuk-spacing(4);

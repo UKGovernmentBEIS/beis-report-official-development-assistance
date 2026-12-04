@@ -13,15 +13,30 @@ RSpec.describe ApplicationHelper, type: :helper do
     end
   end
 
-  describe "#navigation_item_class" do
-    let(:subject) { helper.navigation_item_class("some_path") }
+  describe "#navigation_item" do
+    subject { helper.navigation_item("Reports", "/reports") }
 
-    before do
-      allow(helper).to receive(:current_page?).and_return true
+    context "when the item is the current page" do
+      before { allow(helper).to receive(:current_page?).with("/reports").and_return(true) }
+
+      it "marks the item as active and the link as the current page" do
+        expect(subject).to eql(
+          "<li class=\"govuk-service-navigation__item govuk-service-navigation__item--active\">" \
+          "<a class=\"govuk-service-navigation__link\" aria-current=\"page\" href=\"/reports\">" \
+          "<strong class=\"govuk-service-navigation__active-fallback\">Reports</strong></a></li>"
+        )
+      end
     end
 
-    it "returns the active navigation item class" do
-      expect(subject).to eql "govuk-header__navigation-item govuk-header__navigation-item--active"
+    context "when the item is not the current page" do
+      before { allow(helper).to receive(:current_page?).with("/reports").and_return(false) }
+
+      it "renders a plain navigation item" do
+        expect(subject).to eql(
+          "<li class=\"govuk-service-navigation__item\">" \
+          "<a class=\"govuk-service-navigation__link\" href=\"/reports\">Reports</a></li>"
+        )
+      end
     end
   end
 
