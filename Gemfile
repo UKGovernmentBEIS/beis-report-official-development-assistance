@@ -86,7 +86,7 @@ group :test do
   gem "shoulda-matchers"
   gem "selenium-webdriver"
   gem "super_diff"
-  gem "webmock", "~> 3.25"
+  gem "webmock", "~> 4.2"
 end
 
 group :production do
