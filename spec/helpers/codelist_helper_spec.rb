@@ -187,9 +187,9 @@ RSpec.describe CodelistHelper, type: :helper do
         it "returns the ODA partner country details in a hash" do
           options = helper.ispf_partner_countries_options(oda: true)
 
-          expect(options.length).to eq(14)
+          expect(options.length).to eq(16)
           expect(options.first.code).to eq("BR")
-          expect(options.first.name).to eq("Brazil")
+          expect(options.first.name).to eq("Brazil (ODA)")
           expect(options.last.code).to eq("NONE")
           expect(options.last.name).to eq("None (exemption agreed)")
         end
@@ -199,7 +199,7 @@ RSpec.describe CodelistHelper, type: :helper do
         it "returns the non-ODA partner country details in a hash" do
           options = helper.ispf_partner_countries_options(oda: false)
 
-          expect(options.length).to eq(17)
+          expect(options.length).to eq(26)
           expect(options.first.code).to eq("AU")
           expect(options.first.name).to eq("Australia")
           expect(options.last.code).to eq("NONE")
@@ -210,11 +210,25 @@ RSpec.describe CodelistHelper, type: :helper do
           it "returns all except 'none'" do
             options = helper.ispf_partner_countries_options(oda: false, allow_none: false)
 
-            expect(options.length).to eq(16)
-            expect(options.last.code).to eq("US")
-            expect(options.last.name).to eq("USA")
+            expect(options.length).to eq(25)
+            expect(options.last.code).to eq("OTHER")
+            expect(options.last.name).to eq("Other (non-ODA)")
           end
         end
+      end
+
+      [true, false].each do |oda|
+        it "loads every #{oda ? "ODA" : "non-ODA"} code as a string, so YAML cannot read a code such as NO as a boolean" do
+          options = helper.ispf_partner_countries_options(oda: oda)
+
+          expect(options.map(&:code)).to all(be_a(String))
+        end
+      end
+
+      it "includes Norway as a non-ODA partner country" do
+        options = helper.ispf_partner_countries_options(oda: false)
+
+        expect(options.find { |option| option.code == "NO" }&.name).to eq("Norway")
       end
     end
 

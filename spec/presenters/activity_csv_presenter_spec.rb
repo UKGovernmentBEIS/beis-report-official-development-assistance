@@ -133,7 +133,7 @@ RSpec.describe ActivityCsvPresenter do
       it "returns the ISPF ODA partner countries separated by semicolons" do
         activity = build(:project_activity, ispf_oda_partner_countries: ["BR", "EG"])
         result = described_class.new(activity).ispf_oda_partner_countries
-        expect(result).to eq("Brazil; Egypt")
+        expect(result).to eq("Brazil (ODA); Egypt")
       end
     end
 
