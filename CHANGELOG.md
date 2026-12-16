@@ -6,6 +6,7 @@
 - Allow the `activities:delete` task to find an activity by RODA ID (`RODA_ID=...`) as well as by database ID
 - Update Ruby gem dependencies within their existing version constraints
 - Update JavaScript dependencies within their existing version ranges, and Node.js to 22.23.5 for the latest Sass
+- Add ISPF phase two partner countries: Ghana and "Other (ODA)" as ODA partner countries; Brazil, Denmark, Finland, Italy, Norway, South Africa, Spain, Sweden and "Other (non-ODA)" as non-ODA partner countries. Rename the ODA options for Brazil and South Africa to "Brazil (ODA)" and "South Africa (ODA)"
 
 ## Release 189 - 2026-11-19
 
