@@ -2,11 +2,19 @@
 
 ## Unreleased
 
+## Release 190 - 2026-12-16
+
+[Full changelog][190]
+
 - Remove the unused mini_racer gem, which compiled V8 from source on arm64 Docker builds
 - Allow the `activities:delete` task to find an activity by RODA ID (`RODA_ID=...`) as well as by database ID
 - Update Ruby gem dependencies within their existing version constraints
 - Update JavaScript dependencies within their existing version ranges, and Node.js to 22.23.5 for the latest Sass
 - Add ISPF phase two partner countries: Ghana and "Other (ODA)" as ODA partner countries; Brazil, Denmark, Finland, Italy, Norway, South Africa, Spain, Sweden and "Other (non-ODA)" as non-ODA partner countries. Rename the ODA options for Brazil and South Africa to "Brazil (ODA)" and "South Africa (ODA)"
+- Update the redis gem from 5.4.1 to 6.1.1 and Puma from 6.6.1 to 7.2.1
+- Update websocket-driver to 0.9.1 and immutable to 4.3.9
+- Build the production Docker image and boot the application in CI
+- Update GitHub Actions: actions/checkout to v7, docker/build-push-action to v7 and docker/setup-buildx-action to v4
 
 ## Release 189 - 2026-11-19
 
@@ -1970,7 +1978,8 @@
 - Planned start and end dates are mandatory
 - Actual start and end dates must not be in the future
 
-[unreleased]: https://github.com/UKGovernmentBEIS/beis-report-official-development-assistance/compare/release-189...HEAD
+[unreleased]: https://github.com/UKGovernmentBEIS/beis-report-official-development-assistance/compare/release-190...HEAD
+[190]: https://github.com/UKGovernmentBEIS/beis-report-official-development-assistance/compare/release-189...release-190
 [189]: https://github.com/UKGovernmentBEIS/beis-report-official-development-assistance/compare/release-188...release-189
 [188]: https://github.com/UKGovernmentBEIS/beis-report-official-development-assistance/compare/release-187...release-188
 [187]: https://github.com/UKGovernmentBEIS/beis-report-official-development-assistance/compare/release-186...release-187
