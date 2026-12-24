@@ -26,7 +26,7 @@ class Budget
       return [] if budgets.empty?
 
       activities.flat_map do |activity|
-        activity_budgets = activity.budgets.to_a
+        activity_budgets = activity.budgets.sort_by(&:created_at)
         arr = []
 
         until activity_budgets.empty?
