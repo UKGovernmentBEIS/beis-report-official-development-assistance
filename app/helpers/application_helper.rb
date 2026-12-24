@@ -7,10 +7,17 @@ module ApplicationHelper
     super(object, **options) if object
   end
 
-  def navigation_item_class(path)
-    classes = ["govuk-header__navigation-item"]
-    classes << "govuk-header__navigation-item--active" if current_page?(path)
-    classes.join(" ")
+  def navigation_item(text, path)
+    if current_page?(path)
+      # The <strong> keeps the active item distinguishable when users override colours
+      link = link_to(path, class: "govuk-service-navigation__link", aria: {current: "page"}) {
+        content_tag(:strong, text, class: "govuk-service-navigation__active-fallback")
+      }
+      content_tag(:li, link, class: "govuk-service-navigation__item govuk-service-navigation__item--active")
+    else
+      link = link_to(text, path, class: "govuk-service-navigation__link")
+      content_tag(:li, link, class: "govuk-service-navigation__item")
+    end
   end
 
   def a11y_action_link(text, href, context = "", classes = [])

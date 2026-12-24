@@ -25,7 +25,7 @@ RSpec.feature "Users can edit organisations" do
 
     visit organisation_path(beis_organisation)
 
-    within ".govuk-header__navigation" do
+    within ".govuk-service-navigation__list" do
       click_link t("page_title.organisation.index")
     end
 
@@ -49,7 +49,7 @@ RSpec.feature "Users can edit organisations" do
 
       visit organisation_path(beis_organisation)
 
-      within ".govuk-header__navigation" do
+      within ".govuk-service-navigation__list" do
         click_link t("page_title.organisation.index")
       end
 
@@ -78,7 +78,7 @@ RSpec.feature "Users can edit organisations" do
 
       visit organisation_path(beis_organisation)
 
-      within ".govuk-header__navigation" do
+      within ".govuk-service-navigation__list" do
         click_link t("page_title.organisation.index")
       end
 
@@ -102,7 +102,7 @@ RSpec.feature "Users can edit organisations" do
   def successfully_edit_an_organisation(organisation_name: "My New Organisation")
     visit organisation_path(beis_organisation)
 
-    within ".govuk-header__navigation" do
+    within ".govuk-service-navigation__list" do
       click_link t("page_title.organisation.index")
     end
 
