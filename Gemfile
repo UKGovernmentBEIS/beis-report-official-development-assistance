@@ -37,7 +37,7 @@ gem "redis", "~> 6"
 gem "redis-namespace"
 gem "redis-actionpack"
 gem "redis-store"
-gem "sidekiq", "~> 7"
+gem "sidekiq", "~> 8"
 gem "tzinfo-data", platforms: %i[mingw mswin x64_mingw jruby]
 gem "wicked"
 gem "strip_attributes"
