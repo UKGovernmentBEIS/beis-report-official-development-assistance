@@ -28,6 +28,10 @@ Next, the task ARN:
 - Click on the copy icon for the first Task and make a note of it, it will be a
   long ARN string
 
+The ARN changes whenever the task is replaced, for example by a deploy, so copy it
+fresh each time. You have to get it from the AWS console: the Jumphost does not
+have permission to run `aws ecs list-tasks`.
+
 And finally, the container name:
 
 - Click on the task you copied the ARN of in the previous step
@@ -67,6 +71,9 @@ execute-command](https://docs.aws.amazon.com/cli/latest/reference/ecs/execute-co
 
 ## Troubleshooting
 
+- Connect to the Jumphost through the AWS console as described above. Signing in
+  from a local AWS CLI with `aws login` did not work when we tried it in December
+  2026
 - If you cannot see anything in ECS or EC2, you likely need to [assume the correct
   role](/doc/hosting.md#assuming-roles)
 - All variables are case sensitive
