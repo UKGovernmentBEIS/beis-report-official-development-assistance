@@ -5,6 +5,7 @@
 - Upgrade GOV.UK Frontend to 6, adopting the refreshed GOV.UK brand, the Service navigation component and Sass modules (`@use`)
 - Upgrade the GOV.UK form builder to 6, which supports GOV.UK Frontend 6
 - Upgrade @rollup/plugin-terser to 1.x, removing the vulnerable serialize-javascript 6
+- Update Puma from 7.2.1 to 7.2.5 for its security fixes
 
 ## Release 190 - 2026-12-16
 
