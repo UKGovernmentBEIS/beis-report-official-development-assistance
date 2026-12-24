@@ -15,7 +15,7 @@ RSpec.feature "BEIS users can edit other users" do
     visit organisation_path(user.organisation)
     click_on(t("page_title.users.index"))
 
-    find("tr", text: target_user.name).click_link("Edit")
+    find("tr", text: target_user.name).click_link("Edit #{target_user.name}")
 
     email_field = find("input[name='user[email]']")
     expect(email_field).to be_disabled
@@ -34,7 +34,7 @@ RSpec.feature "BEIS users can edit other users" do
 
     # Find the target user and click on edit button
 
-    find("tr", text: target_user.name).click_link("Edit")
+    find("tr", text: target_user.name).click_link("Edit #{target_user.name}")
 
     # Fill out the form
     fill_in "user[name]", with: "New Name"
@@ -59,7 +59,7 @@ RSpec.feature "BEIS users can edit other users" do
 
     # When I reset that user's MFA
     visit users_path
-    find("tr", text: user.name).click_link("Edit")
+    find("tr", text: user.name).click_link("Edit #{user.name}")
     check "Reset the mobile number used for authentication"
     click_on t("default.button.submit")
 
@@ -75,7 +75,7 @@ RSpec.feature "BEIS users can edit other users" do
     # Navigate to the users page
     visit users_path
 
-    find("tr", text: user.name).click_link("Edit")
+    find("tr", text: user.name).click_link("Edit #{user.name}")
 
     click_on t("form.button.user.deactivate")
     click_on t("page_content.users.button.continue")
@@ -92,7 +92,7 @@ RSpec.feature "BEIS users can edit other users" do
     # Navigate to the users page
     visit users_index_path(user_state: "inactive")
 
-    find("tr", text: user.name).click_link("Edit")
+    find("tr", text: user.name).click_link("Edit #{user.name}")
 
     click_on t("form.button.user.reactivate")
     click_on t("page_content.users.button.continue")
@@ -109,7 +109,7 @@ RSpec.feature "BEIS users can edit other users" do
     # Navigate to the users page
     visit users_index_path(user_state: "inactive")
 
-    find("tr", text: user.name).click_link("Edit")
+    find("tr", text: user.name).click_link("Edit #{user.name}")
 
     click_on t("form.button.user.anonymise")
     click_on t("page_content.users.button.continue")
@@ -131,7 +131,7 @@ RSpec.feature "BEIS users can edit other users" do
     skip_bullet do
       visit users_index_path(user_state: "active")
 
-      find("tr", text: target_user.name).click_link("Edit")
+      find("tr", text: target_user.name).click_link("Edit #{target_user.name}")
 
       # Set a couple of random partner organisations which *aren't* the
       # primary organisation
@@ -157,7 +157,7 @@ RSpec.feature "BEIS users can edit other users" do
 
     skip_bullet do
       visit users_index_path(user_state: "active")
-      find("tr", text: target_user.name).click_link("Edit")
+      find("tr", text: target_user.name).click_link("Edit #{target_user.name}")
 
       select Organisation.service_owner.name
 
@@ -177,7 +177,7 @@ RSpec.feature "BEIS users can edit other users" do
 
     skip_bullet do
       visit users_index_path(user_state: "active")
-      find("tr", text: target_user.name).click_link("Edit")
+      find("tr", text: target_user.name).click_link("Edit #{target_user.name}")
 
       select Organisation.service_owner.name
 
@@ -197,7 +197,7 @@ RSpec.feature "BEIS users can edit other users" do
 
     skip_bullet do
       visit users_index_path(user_state: "active")
-      find("tr", text: target_user.name).click_link("Edit")
+      find("tr", text: target_user.name).click_link("Edit #{target_user.name}")
 
       expect do
         accept_confirm do
@@ -222,7 +222,7 @@ RSpec.feature "BEIS users can edit other users" do
       authenticate!(user: administrator_user)
 
       visit users_path
-      find("tr", text: user.name).click_link("Edit")
+      find("tr", text: user.name).click_link("Edit #{user.name}")
 
       # Submit the form
       click_button t("form.button.user.submit")
