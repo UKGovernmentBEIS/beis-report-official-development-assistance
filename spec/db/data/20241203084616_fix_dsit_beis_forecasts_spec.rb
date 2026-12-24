@@ -44,7 +44,7 @@ RSpec.describe FixDsitBeisForecasts do
       subject = Forecast.unscoped.last
       previous_updated_at = subject.updated_at
 
-      travel_to(Date.today + 1.day) do
+      travel_to(Date.current + 1.day) do
         described_class.new.fix_forecast(subject)
 
         expect(subject.reload.updated_at).to eql previous_updated_at

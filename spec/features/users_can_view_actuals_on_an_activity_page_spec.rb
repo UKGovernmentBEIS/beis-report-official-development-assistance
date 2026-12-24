@@ -33,7 +33,7 @@ RSpec.feature "Users can view actuals on an activity page" do
       end
 
       scenario "the actuals are shown in date order, newest first" do
-        actual_1 = create(:actual, parent_activity: activity, date: Date.today)
+        actual_1 = create(:actual, parent_activity: activity, date: Date.current)
         actual_2 = create(:actual, parent_activity: activity, date: Date.yesterday)
 
         visit organisation_activity_path(activity.organisation, activity)

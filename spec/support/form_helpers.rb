@@ -50,7 +50,7 @@ module FormHelpers
     )
   end
 
-  def fill_in_transfer_form(type:, destination: create(:project_activity), source: create(:project_activity), financial_quarter: FinancialQuarter.for_date(Date.today).to_i, financial_year: FinancialYear.for_date(Date.today).to_i, value: 1234, beis_identifier: nil)
+  def fill_in_transfer_form(type:, destination: create(:project_activity), source: create(:project_activity), financial_quarter: FinancialQuarter.for_date(Date.current).to_i, financial_year: FinancialYear.for_date(Date.current).to_i, value: 1234, beis_identifier: nil)
     transfer = build(
       type,
       destination: destination,
@@ -96,7 +96,7 @@ module FormHelpers
   end
 
   def fill_in_external_income_form(template = build(:external_income))
-    current_year = FinancialYear.new(Date.today.year).to_s
+    current_year = FinancialYear.new(Date.current.year).to_s
     page.find(:xpath, "//input[@value='#{template.financial_quarter}']").set(true)
     select current_year, from: "external_income[financial_year]"
     select template.organisation.name, from: "external_income[organisation_id]"

@@ -9,7 +9,7 @@ RSpec.describe ApplicationHelper, type: :helper do
     end
 
     it "localises dates as expected" do
-      expect(helper.l(Date.today)).to eq(Date.today.strftime("%-d %b %Y"))
+      expect(helper.l(Date.current)).to eq(Date.current.strftime("%-d %b %Y"))
     end
   end
 

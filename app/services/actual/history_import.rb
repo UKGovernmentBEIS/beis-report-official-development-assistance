@@ -184,7 +184,7 @@ class Actual
       end
 
       def latest_valid_financial_quarter
-        FinancialQuarter.for_date(Date.today).pred
+        FinancialQuarter.for_date(Date.current).pred
       end
 
       def row_financial_quarter

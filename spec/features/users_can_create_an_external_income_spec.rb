@@ -49,7 +49,7 @@ RSpec.describe "Users can create a external income" do
     context "when the current fin. year has advanced from the period being reported" do
       scenario "can choose the previous financial year" do
         options = page.all("#external-income-financial-year-field option").map(&:text)
-        expect(options).to include(FinancialYear.new(Date.today.year).pred.to_s)
+        expect(options).to include(FinancialYear.new(Date.current.year).pred.to_s)
       end
     end
 

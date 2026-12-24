@@ -8,7 +8,7 @@ RSpec.shared_examples "creating a transfer" do
   end
 
   scenario "successfully creates a transfer" do
-    quarter = FinancialQuarter.for_date(Date.today)
+    quarter = FinancialQuarter.for_date(Date.current)
 
     transfer = fill_in_transfer_form(
       type: transfer_type,

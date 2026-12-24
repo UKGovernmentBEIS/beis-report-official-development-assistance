@@ -153,7 +153,7 @@ RSpec.describe Budget do
   describe "#financial_year" do
     it "returns an instance of FinancialYear for the financial year" do
       travel_to Date.new(2020, 5, 16) do
-        budget = build(:budget, financial_year: Date.today.year)
+        budget = build(:budget, financial_year: Date.current.year)
 
         expect(budget.financial_year).to be_a(FinancialYear)
         expect(budget.period_start_date).to eq(Date.parse("01-04-2020"))

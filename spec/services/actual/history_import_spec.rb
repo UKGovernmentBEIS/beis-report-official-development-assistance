@@ -271,7 +271,7 @@ RSpec.describe Actual::HistoryImport do
     end
 
     context "when the financial quarter is not in the past" do
-      let(:current_financial_quarter) { FinancialQuarter.for_date(Date.today) }
+      let(:current_financial_quarter) { FinancialQuarter.for_date(Date.current) }
       let(:row) {
         CSV::Row.new(
           ["RODA identifier", "Financial quarter", "Financial year", "Value"],
