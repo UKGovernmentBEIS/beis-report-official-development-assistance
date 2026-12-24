@@ -10,6 +10,9 @@ development:
 
 test:
   <<: *default
+  # Rails' connection reaper runs in its own thread, and can use a connection at
+  # the same time as DatabaseCleaner rolls it back, so turn it off.
+  reaping_frequency: 0
 
 production:
   <<: *default
