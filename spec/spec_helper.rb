@@ -21,15 +21,15 @@ SimpleCov.start "rails" do
   # should leave a comment why
   #
   # TODO: not sure we can test initializers for Rails so ignore for now
-  add_filter "config/initializers"
+  skip "config/initializers"
   # TODO: these files are at 0% and so we should deal with them
-  add_filter "lib/generators/data_migration_generator.rb"
-  add_filter "app/controllers/programmes_controller.rb"
+  skip "lib/generators/data_migration_generator.rb"
+  skip "app/controllers/programmes_controller.rb"
   # TODO: tasks have very low coverage, we should decide what our stance on this is and leave them here
   # or add coverage
-  add_filter "/lib/tasks"
+  skip "/lib/tasks"
   # Ignore the 'scripts' that have been written in Ruby with no tests
-  add_filter "/lib/scripts"
+  skip "/lib/scripts"
 end
 
 require "webmock/rspec"
