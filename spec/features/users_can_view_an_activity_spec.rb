@@ -23,7 +23,7 @@ RSpec.feature "Users can view an activity" do
           created_at: Date.yesterday,
           parent: fund)
         programme_2 = create(:programme_activity,
-          created_at: Date.today,
+          created_at: Date.current,
           parent: fund)
 
         visit organisation_activity_children_path(fund.organisation, fund)

@@ -331,7 +331,7 @@ RSpec.feature "BEIS users can view project activities as XML" do
 
     it "has the period end date when one is supplied" do
       reporting_cycle.tick
-      quarter = FinancialQuarter.for_date(Date.today)
+      quarter = FinancialQuarter.for_date(Date.current)
       ForecastHistory.new(activity, **quarter).set_value(10)
       forecast = ForecastOverview.new(activity).latest_values.first
       forecast_presenter = ForecastXmlPresenter.new(forecast)
@@ -345,7 +345,7 @@ RSpec.feature "BEIS users can view project activities as XML" do
     context "when the forecast receiving organisation type is 0" do
       it "does not output attributes on the receiving organisation element" do
         reporting_cycle.tick
-        ForecastHistory.new(activity, **FinancialQuarter.for_date(Date.today)).set_value(10)
+        ForecastHistory.new(activity, **FinancialQuarter.for_date(Date.current)).set_value(10)
         Forecast.unscoped.update_all(receiving_organisation_type: "0")
 
         visit organisation_activity_path(organisation, activity, format: :xml)

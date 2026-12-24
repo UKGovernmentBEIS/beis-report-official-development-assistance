@@ -23,7 +23,7 @@ RSpec.describe DateWithinBoundariesValidator do
 
   describe "when date is within range" do
     it "is valid" do
-      subject.date = Date.today
+      subject.date = Date.current
       expect(subject.valid?).to be(true)
     end
   end

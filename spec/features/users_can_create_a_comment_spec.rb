@@ -57,7 +57,7 @@ RSpec.describe "Users can create a comment" do
 
               within ".activity_comments" do
                 expect(page).to have_content form.comment
-                expect(page).to have_content I18n.l(Date.today)
+                expect(page).to have_content I18n.l(Date.current)
                 expect(page).to have_link "#{project_activity_report.financial_quarter_and_year} #{project_activity_report.description}"
               end
             end

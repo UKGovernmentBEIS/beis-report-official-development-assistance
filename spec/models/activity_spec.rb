@@ -357,7 +357,7 @@ RSpec.describe Activity, type: :model do
       let(:activity) { build(:project_activity) }
 
       it "does not allow planned_end_date to be earlier than planned_start_date" do
-        activity = build(:project_activity, planned_start_date: Date.today, planned_end_date: Date.yesterday)
+        activity = build(:project_activity, planned_start_date: Date.current, planned_end_date: Date.yesterday)
         expect(activity.valid?).to be_falsey
         expect(activity.errors[:planned_end_date]).to include "Planned end date must be after planned start date"
       end
@@ -601,7 +601,7 @@ RSpec.describe Activity, type: :model do
       end
 
       context "when there is a call but any of the call dates are blank" do
-        subject(:activity) { build(:project_activity, call_present: true, call_open_date: Date.today, call_close_date: nil) }
+        subject(:activity) { build(:project_activity, call_present: true, call_open_date: Date.current, call_close_date: nil) }
         it "should not be valid" do
           expect(activity.valid?(:call_dates_step)).to be_falsey
         end
@@ -737,7 +737,7 @@ RSpec.describe Activity, type: :model do
     describe "validating commitments on activity creation" do
       context "when the activity has a planned start date" do
         it "validates the commitment" do
-          activity = build(:project_activity, planned_start_date: Date.today, actual_start_date: nil)
+          activity = build(:project_activity, planned_start_date: Date.current, actual_start_date: nil)
           activity.build_commitment(value: "invalid!")
           activity.save
 
@@ -750,7 +750,7 @@ RSpec.describe Activity, type: :model do
 
       context "when the activity has an actual start date" do
         it "validates the commitment" do
-          activity = build(:project_activity, actual_start_date: Date.today, planned_start_date: nil)
+          activity = build(:project_activity, actual_start_date: Date.current, planned_start_date: nil)
           activity.build_commitment(value: "invalid!")
           activity.save
 
@@ -1544,8 +1544,8 @@ RSpec.describe Activity, type: :model do
       reporting_cycle.tick
 
       report = Report.for_activity(project).find_by(financial_quarter: 3)
-      create(:actual, parent_activity: project, value: 100, report: report, date: Date.today)
-      create(:actual, parent_activity: project, value: 200, report: report, date: Date.today)
+      create(:actual, parent_activity: project, value: 100, report: report, date: Date.current)
+      create(:actual, parent_activity: project, value: 200, report: report, date: Date.current)
 
       expect(project.variance_for_report_financial_quarter(report: report)).to eq(-1200)
     end
@@ -1871,7 +1871,7 @@ RSpec.describe Activity, type: :model do
     end
 
     describe "#total_forecasted" do
-      let(:quarter) { FinancialQuarter.new(Date.today.year + 2, 3) }
+      let(:quarter) { FinancialQuarter.new(Date.current.year + 2, 3) }
 
       def create_report(organisation, fund)
         create(:report, :active, organisation: organisation, fund: fund, **quarter.pred)

@@ -117,14 +117,14 @@ RSpec.describe "Users can edit a budget" do
       within(revision_1_row) do
         expect(page).to have_content("£20.00")
         expect(page).to have_content("+£10.00")
-        expect(page).to have_content(I18n.l(Date.today))
+        expect(page).to have_content(I18n.l(Date.current))
       end
 
       revision_2_row = page.find("th", text: "Revision 2").ancestor("tr")
       within(revision_2_row) do
         expect(page).to have_content("£5.00")
         expect(page).to have_content("-£15.00")
-        expect(page).to have_content(I18n.l(Date.today))
+        expect(page).to have_content(I18n.l(Date.current))
         expect(page).to have_content("This budget has been reduced")
       end
     end

@@ -33,9 +33,9 @@ RSpec.describe ReportPresenter do
 
   describe "#deadline" do
     it "returns the formatted date for the deadline" do
-      report = build(:report, deadline: Date.today)
+      report = build(:report, deadline: Date.current)
       result = described_class.new(report).deadline
-      expect(result).to eql I18n.l(Date.today)
+      expect(result).to eql I18n.l(Date.current)
     end
   end
 

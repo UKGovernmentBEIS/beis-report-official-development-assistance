@@ -830,7 +830,7 @@ RSpec.describe ActivityPresenter do
     it "returns the actual total scoped to report as a formatted number" do
       project = create(:project_activity, :with_report)
       report = Report.for_activity(project).first
-      current_quarter = FinancialQuarter.for_date(Date.today)
+      current_quarter = FinancialQuarter.for_date(Date.current)
       _actual_in_report_scope = create(:actual, parent_activity: project, report: report, value: 100.20, **current_quarter)
       _actual_outside_report_scope = create(:actual, parent_activity: project, report: report, value: 300, **current_quarter.pred)
 

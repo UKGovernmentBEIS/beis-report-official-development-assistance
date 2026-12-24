@@ -5,7 +5,7 @@ FactoryBot.define do
     committed_amount { 100.00 }
     currency { "GBP" }
     exchange_rate { 1.00 }
-    date_of_exchange_rate { Date.today }
+    date_of_exchange_rate { Date.current }
     notes { Faker::Lorem.paragraph }
 
     association :activity, factory: :project_activity

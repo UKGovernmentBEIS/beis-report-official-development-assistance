@@ -4,6 +4,7 @@
 
 - Upgrade GOV.UK Frontend to 6, adopting the refreshed GOV.UK brand, the Service navigation component and Sass modules (`@use`)
 - Upgrade the GOV.UK form builder to 6, which supports GOV.UK Frontend 6
+- Use UK time rather than the server's when working out the current financial year and quarter
 - Upgrade @rollup/plugin-terser to 1.x, removing the vulnerable serialize-javascript 6
 
 ## Release 190 - 2026-12-16

@@ -4,7 +4,7 @@ FactoryBot.define do
     association :destination, factory: :project_activity
 
     financial_quarter { 1 }
-    financial_year { Date.today.year }
+    financial_year { Date.current.year }
     value { BigDecimal("110.01") }
   end
 end

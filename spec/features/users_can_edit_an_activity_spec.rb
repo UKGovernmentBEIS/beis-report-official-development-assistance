@@ -156,7 +156,7 @@ RSpec.feature "Users can edit an activity" do
               commitment: create(
                 :commitment,
                 value: 500,
-                transaction_date: Date.today
+                transaction_date: Date.current
               )
             )
 
@@ -259,7 +259,7 @@ RSpec.feature "Users can edit an activity" do
           commitment: create(
             :commitment,
             value: 500,
-            transaction_date: Date.today
+            transaction_date: Date.current
           )
         )
 
@@ -294,7 +294,7 @@ RSpec.feature "Users can edit an activity" do
           commitment: create(
             :commitment,
             value: 500,
-            transaction_date: Date.today
+            transaction_date: Date.current
           )
         )
 

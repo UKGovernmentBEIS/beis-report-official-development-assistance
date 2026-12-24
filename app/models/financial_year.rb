@@ -22,14 +22,14 @@ class FinancialYear
     end
 
     def next_ten
-      this_financial_year = for_date(Date.today).to_i
+      this_financial_year = for_date(Date.current).to_i
       tenth_year = this_financial_year + 9
 
       (this_financial_year..tenth_year).map { |year| new(year) }
     end
 
     def previous_ten
-      this_financial_year = for_date(Date.today).to_i
+      this_financial_year = for_date(Date.current).to_i
       first_year = this_financial_year - 9
 
       (first_year..this_financial_year).map { |year| new(year) }
@@ -37,7 +37,7 @@ class FinancialYear
 
     def from_twenty_ten_to_ten_years_ahead
       twenty_ten = for_date(Date.parse("2011-01-01")).to_i
-      ten_years_ahead = for_date(Date.today).to_i + 9
+      ten_years_ahead = for_date(Date.current).to_i + 9
 
       (twenty_ten..ten_years_ahead).map { |year| new(year) }
     end
