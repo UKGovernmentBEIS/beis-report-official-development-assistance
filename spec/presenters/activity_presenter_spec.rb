@@ -648,7 +648,7 @@ RSpec.describe ActivityPresenter do
       it "returns the locale value for the codes of the countries joined in sentence form" do
         activity = build(:programme_activity, ispf_oda_partner_countries: ["BR", "IN", "LDC"], is_oda: true)
         result = ActivityPresenter.new(activity).ispf_oda_partner_countries
-        expect(result).to eq("Brazil, India (ODA), and Least developed countries")
+        expect(result).to eq("Brazil (ODA), India (ODA), and Least developed countries")
       end
 
       it "handles unexpected country codes" do

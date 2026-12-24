@@ -356,7 +356,7 @@ GEM
     pry-rails (0.3.11)
       pry (>= 0.13.0)
     public_suffix (7.1.0)
-    puma (6.6.1)
+    puma (7.2.1)
       nio4r (~> 2.0)
     pundit (2.5.2)
       activesupport (>= 3.0.0)
@@ -429,8 +429,8 @@ GEM
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
       tsort
-    redis (5.4.1)
-      redis-client (>= 0.22.0)
+    redis (6.1.1)
+      redis-client (= 0.31.0)
     redis-actionpack (5.5.0)
       actionpack (>= 5)
       redis-rack (>= 2.1.0, < 4)
@@ -649,14 +649,14 @@ DEPENDENCIES
   pg
   pry-byebug
   pry-rails
-  puma (~> 6.6)
+  puma (~> 7.2)
   pundit
   pundit-matchers (~> 4.0.0)
   rack-attack
   rails (~> 8)
   rails-controller-testing
   rails_layout
-  redis (~> 5)
+  redis (~> 6)
   redis-actionpack
   redis-namespace
   redis-store

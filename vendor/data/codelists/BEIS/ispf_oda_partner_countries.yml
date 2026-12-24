@@ -1,8 +1,10 @@
 data:
   - code: BR
-    name: Brazil
+    name: Brazil (ODA)
   - code: EG
     name: Egypt
+  - code: GH
+    name: Ghana
   - code: IN
     name: India (ODA)
   - code: ID
@@ -16,7 +18,7 @@ data:
   - code: PH
     name: Philippines
   - code: ZA
-    name: South Africa
+    name: South Africa (ODA)
   - code: TH
     name: Thailand
   - code: TR
@@ -25,5 +27,7 @@ data:
     name: Viet Nam
   - code: LDC
     name: Least developed countries
+  - code: OTHER
+    name: Other (ODA)
   - code: NONE
     name: None (exemption agreed)
