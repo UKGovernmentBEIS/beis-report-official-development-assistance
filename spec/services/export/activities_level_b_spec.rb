@@ -99,7 +99,7 @@ RSpec.describe Export::ActivitiesLevelB do
       context "and there's a single activity" do
         let!(:programme_activity) do
           create(
-            :programme_activity, :ispf_funded, commitment: create(:commitment, value: BigDecimal("250_000.00")),
+            :programme_activity, :ispf_funded, commitment: build(:commitment, activity: nil, value: BigDecimal("250_000.00")),
             benefitting_countries: %w[AR EC BR], tags: [4, 5], transparency_identifier: "GB-GOV-26-1234-5678-91011"
           )
         end
@@ -165,7 +165,7 @@ RSpec.describe Export::ActivitiesLevelB do
       let(:fund) { Fund.by_short_name("GCRF") }
       let!(:programme_activity) do
         create(
-          :programme_activity, :gcrf_funded, commitment: create(:commitment, value: BigDecimal("250_000.00")),
+          :programme_activity, :gcrf_funded, commitment: build(:commitment, activity: nil, value: BigDecimal("250_000.00")),
           benefitting_countries: %w[AR EC BR], transparency_identifier: "GB-GOV-26-1234-5678-91011"
         )
       end
@@ -185,7 +185,7 @@ RSpec.describe Export::ActivitiesLevelB do
       let(:fund) { Fund.by_short_name("OODA") }
       let!(:programme_activity) do
         create(
-          :programme_activity, :ooda_funded, commitment: create(:commitment, value: BigDecimal("250_000.00")),
+          :programme_activity, :ooda_funded, commitment: build(:commitment, activity: nil, value: BigDecimal("250_000.00")),
           benefitting_countries: %w[AR EC BR], transparency_identifier: "GB-GOV-26-1234-5678-91011"
         )
       end
@@ -203,7 +203,7 @@ RSpec.describe Export::ActivitiesLevelB do
       let(:fund) { Fund.by_short_name("NF") }
       let!(:programme_activity) do
         create(
-          :programme_activity, :newton_funded, commitment: create(:commitment, value: BigDecimal("250_000.00")),
+          :programme_activity, :newton_funded, commitment: build(:commitment, activity: nil, value: BigDecimal("250_000.00")),
           benefitting_countries: %w[AR EC BR], transparency_identifier: "GB-GOV-26-1234-5678-91011",
           country_partner_organisations: ["National Council for the State Funding Agencies (CONFAP)", "Other"],
           fund_pillar: "1" # People
