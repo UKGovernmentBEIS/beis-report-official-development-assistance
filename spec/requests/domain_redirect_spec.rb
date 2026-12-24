@@ -8,7 +8,7 @@ RSpec.describe "Canonical domain redirect", type: :request do
   end
 
   after(:all) do
-    ENV["CANONICAL_HOSTNAME"] = @original_domain
+    ENV["CANONICAL_HOSTNAME"] = @original_hostname
     Rails.application.reload_routes!
   end
 
