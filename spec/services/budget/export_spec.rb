@@ -5,10 +5,10 @@ RSpec.describe Budget::Export do
   let(:activities) { build_list(:project_activity, 5, budgets: budgets) }
   let(:budgets) do
     [
-      build(:budget, financial_year: 2018, value: 100),
-      build(:budget, financial_year: 2019, value: 80),
-      build(:budget, financial_year: 2020, value: 75),
-      build(:budget, financial_year: 2021, value: 20)
+      build(:budget, financial_year: 2018, value: 100, created_at: Time.current),
+      build(:budget, financial_year: 2019, value: 80, created_at: Time.current),
+      build(:budget, financial_year: 2020, value: 75, created_at: Time.current),
+      build(:budget, financial_year: 2021, value: 20, created_at: Time.current)
     ]
   end
 
@@ -68,21 +68,35 @@ RSpec.describe Budget::Export do
 
         let(:activity_1_budgets) do
           [
-            build(:budget, financial_year: 2018, value: 100),
-            build(:budget, financial_year: 2018, value: -20),
-            build(:budget, financial_year: 2019, value: 80),
-            build(:budget, financial_year: 2021, value: 20)
+            build(:budget, financial_year: 2018, value: 100, created_at: Time.current),
+            build(:budget, financial_year: 2018, value: -20, created_at: Time.current),
+            build(:budget, financial_year: 2019, value: 80, created_at: Time.current),
+            build(:budget, financial_year: 2021, value: 20, created_at: Time.current)
           ]
         end
 
         let(:activity_2_budgets) do
           [
-            build(:budget, financial_year: 2018, value: 100),
-            build(:budget, financial_year: 2019, value: 80),
-            build(:budget, financial_year: 2020, value: 75),
-            build(:budget, financial_year: 2020, value: 25),
-            build(:budget, financial_year: 2021, value: 20)
+            build(:budget, financial_year: 2018, value: 100, created_at: Time.current),
+            build(:budget, financial_year: 2019, value: 80, created_at: Time.current),
+            build(:budget, financial_year: 2020, value: 75, created_at: Time.current),
+            build(:budget, financial_year: 2020, value: 25, created_at: Time.current),
+            build(:budget, financial_year: 2021, value: 20, created_at: Time.current)
           ]
+        end
+
+        context "when an activity has several budgets for the same financial year" do
+          let(:activities) { [activity1] }
+          let(:activity_1_budgets) do
+            [
+              build(:budget, financial_year: 2021, value: 60, created_at: 1.day.ago),
+              build(:budget, financial_year: 2021, value: 20, created_at: 2.days.ago)
+            ]
+          end
+
+          it "lists them in the order they were created" do
+            expect(subject.rows.map(&:last)).to eq(["20.00", "60.00"])
+          end
         end
 
         it "returns the budgets for the activities" do
