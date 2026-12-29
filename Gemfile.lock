@@ -529,7 +529,8 @@ GEM
     sidekiq-scheduler (6.0.2)
       rufus-scheduler (~> 3.2)
       sidekiq (>= 7.3, < 9)
-    simplecov (1.3.2)
+    simplecov (1.4.0)
+      prism (>= 1.5, < 3)
     simplecov-lcov (0.9.0)
     sprockets (4.4.1)
       concurrent-ruby (~> 1.1)
@@ -666,7 +667,7 @@ DEPENDENCIES
   shoulda-matchers
   sidekiq (~> 7)
   sidekiq-scheduler
-  simplecov (~> 1.3.2)
+  simplecov (~> 1.4.0)
   simplecov-lcov (~> 0.9.0)
   sprockets-rails
   standard
